@@ -8,6 +8,11 @@
 #include <format>
 #include "color.h"
 #include <utility>
+
+#ifdef OPTIONAL
+#undef OPTIONAL
+#endif
+
 using json = nlohmann::json;
 enum class ProjectType{Mod, ModPack, ResourcePack, Shader, NONE};
 struct search_result {
