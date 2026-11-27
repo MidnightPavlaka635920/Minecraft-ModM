@@ -28,12 +28,12 @@ Then, you have to install the program. Installation is different for both Window
 
 ### Windows
 
-1. Download .zip (not the 'Source code' one) from `releases` section
+1. Download .zip (not the 'Source code' one) from <a href="https://midnightpavlaka635920.itch.io/minecraft-modm">Here</a>.
 2. Copy it into your home directory, it should work.
 3. Run `cmd.exe` (`Win+R`, type `cmd`, press `Enter`), or easier, open terminal from the folder where `mcmodm.exe` is stored. If you do so, skip step 4.
 4. `cd` into folder where you extracted zip, the folder is called `wb`.
-5. Run `.\mcmodm.exe <options>`
-6. You should download CA certificate from <a href='https://curl.se/docs/caextract.html'>here</a> and copy it into the same folder as `mcmodm.exe` if it doesn't work, but now it is included in `.zip`. **Note** that you will have to rename file co `cacert.pem`.
+5. Double-click `mcmodm.exe` in File Explorer, or run `mcmodm.exe` in Command Prompt with no arguments. This starts the interactive `mcmodm` shell inside a Command Prompt window (the prompt changes to `mcmodm>`). You can instead run `.\mcmodm.exe <options>` to execute a command directly.
+6. You should download CA certificate from <a href='https://curl.se/docs/caextract.html'>here</a> and copy it into the same folder as `mcmodm.exe` if it doesn't work, but now it is included in `.zip`.<br>**Note** that you will have to rename file to `cacert.pem`.
 
 ### Linux (Debian)
 
@@ -56,14 +56,14 @@ yay -S mcmodm
 
 ## Setting up
 
-1. `cd` into the minecraft directory where you extracted the zip. _For Windows users in MinGW64 shell, user home directory is `/C/Users/Username/`_
+1. Navigate to the directory where you extracted the zip. On Windows, you can double-click `mcmodm.exe` to open the interactive `mcmodm` shell in a Command Prompt window, then enter commands without the `mcmodm` prefix. Alternatively, use a MinGW64 shell where the user home directory is `/C/Users/Username/`.<br>On Linux after `sudo make install`, you can simply run `mcomdm` to get into the shell.
 2. To create a version file, run
    ```bash
    mcmodm setup <path> <version> <loader> (loader)
    ```
    - `req.json` should be in the same folder where mods/plugins will be installed to, **if you disabled automatic path handling during setup. Otherwise (default), it should be minecraft folder**
    - Multiple loaders can be set by listing them after `<version>`.
-3. (Optional) Set a default path by creating a config file when running `mcmodm setup ..`. You should press `y` when the setup asks you to, and it will be done.
+3. (Optional) Set a default path by creating a config file when running `mcmodm setup ..`. You should press `y` when the setup asks you to, and it will be done.<br>You could add an instance too. Look the `Managing Instances` section.
 4. (**For clients ONLY**) When prompted for automatic path management, say **y**(yes). If it is an server, say **n**(no)!
 5. If you are going to use CurseForge mods, follow steps from **CurseForge API** section.
 6. You are ready
@@ -94,7 +94,7 @@ mcmodm list -p /srv/minecraft/plugins
 mcmodm install sodium -p /srv/minecraft/plugins
 ```
 
-`-p` and `-i` are supported by most commands and cannot be combined together.
+`-p` and `-i` are supported by most commands and cannot be combined together.<br>For `setup` and instance managing, `-i/-p` is disabled!
 
 ## Shell usage
 
@@ -105,7 +105,7 @@ You can use `mcmodm` either as a normal CLI program or as an interactive shell.
 Run the program with no arguments to start the built-in shell:
 
 ```bash
-mcmodm
+user@machine:~$ mcmodm
 mcmodm> help
 mcmodm> list -i prod
 mcmodm> install sodium -p /srv/minecraft/plugins
@@ -115,7 +115,7 @@ mcmodm> exit
 Inside the shell, you type commands without the `mcmodm` prefix. The shell accepts the same commands as the normal CLI, and it supports:
 
 - `help` to print the command list
-- `exit` to quit
+- `exit` to quit. Ctrl+D also exits.
 
 ### Direct shell usage
 
@@ -214,7 +214,7 @@ Commands:
 
 `mcmodm` also supports CurseForge mods and plugins.
 
-To use it, save your CurseForge API key with `mcmodm apikey set`. The key is stored in the application configuration directory. Remove it with `mcmodm apikey remove`.
+To use it, save your CurseForge API key with `mcmodm apikey set`. The key is stored in the application configuration directory. Remove it with `mcmodm apikey remove`. <br>Public API may be added later(this was written on 27/11/2026).
 
 Then use the project ID prefixed with `cf:`:
 
@@ -230,7 +230,7 @@ The `cf:` prefix tells `mcmodm` to query CurseForge instead of Modrinth. This wo
 
 ### App
 There is a Makefile. Use `make -j$(nproc)` to compile on Linux/macOS, `sudo make install` to install system-wide. Source files are in `src/` and header files are in `include/`.  
-On Windows, steps are similar after installing dependencies, using a MINGW64 shell. You should run `make win -j$(nproc)` in order to make a binary that is somewhat portable. Also, you should run `copyreq.sh` from a subfolder of `Minecraft-ModM` in order to make that binary work outside of MinGW, and also download `cacert.pem` and place it next to the binary.
+On Windows, steps are similar after installing dependencies, using a MINGW64 shell. You should run `make win -j$(nproc)` in order to make a binary that is somewhat portable. Also, you should run `copyreq.sh` from a subfolder of `Minecraft-ModM` (copy `mcmodm.exe` first) in order to make that binary work outside of MinGW, and also download `cacert.pem` and place it next to the binary.
 
 ### Shared library
 **NOTE:** The shared library can be built only on Linux so far.
@@ -241,7 +241,7 @@ You should run `make shared` to make the shared object file, and then `sudo make
 
 - In commands above, `Install path` or `Path to req.json` is a directory and thus shouldn't contain `req.json`.
 - Paths in brackets `[path]` are optional if a default path is configured.
-- (OPTIONAL, BUT USEFUL) Add folder where `mcmodm.exe` is located to the PATH, there are online tutorials for that. If you do that, you can run the program from any place on disk inside of CMD.
+- (OPTIONAL, BUT USEFUL) Add folder where `mcmodm.exe` is located to the PATH, there are online tutorials for that. If you do that, you can run the program from any place on disk inside of CMD/Powershell.
 - Modrinth API works with both slugs and project IDs, but this tool uses project IDs since they are more reliable, don’t change, and you can't run `mcmodm install sodium [path]`. I tried, it failed
 - For Resource packs or datapacks, the loader is called `minecraft`!
 - For shaders, loaders are called `iris` and `optifine`.
@@ -249,7 +249,8 @@ You should run `make shared` to make the shared object file, and then `sudo make
 ## How to use this program?
 
 - Open the shell
-- On Windows, cd into the directory where the `mcmodm.exe` is. _It is recommended to install it into your home folder._
+- On Windows, cd into the directory where the `mcmodm.exe` is. _It is recommended to install it into your home folder._<br>
+  Or open the .exe from the File explorer (starts a mcmodm shell).
 - Run desired command.
 
 ## Examples
