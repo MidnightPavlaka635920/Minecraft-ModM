@@ -21,12 +21,7 @@ std::vector<ModInfo> pb::McModm::McModm::mod_info(const std::string& query){
     json resp,response;
     std::string token;
     if(cf_mod){
-        std::ifstream key(pb::McModm::McModm::getConfigDir()+"/api_key.txt");
-        if(!key.is_open()){
-            throw std::runtime_error("Could not open api_key.txt");
-        }
-        std::getline(key,token);
-
+        token = pb::McModm::McModm::get_api_key();
     }
     try {
         std::string ret;

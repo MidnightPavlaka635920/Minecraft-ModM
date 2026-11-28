@@ -111,8 +111,10 @@ std::string pb::McModm::McModm::get_api_key(){
     std::string path = pb::McModm::McModm::getConfigDir();
     std::ifstream key_path(path+"/api_key.txt");
     if(!key_path){
-        throw std::runtime_error("failed to open key_path.txt");
+        throw std::runtime_error("failed to open key_path.txt\nI would like to be able to use public key, but I should confirm whether it's allowed.");
     }
+    if(key_path.peek()==std::ifstream::traits_type::eof())
+        return key;
     key_path>>key;
     return key;
 }

@@ -24,11 +24,7 @@ std::vector<std::string> pb::McModm::McModm::list_compatible_versions(std::strin
     }
     std::string aboutVersionData,token;
     if(cf_mod){
-        std::ifstream key(pb::McModm::McModm::getConfigDir()+"/api_key.txt");
-        if(!key.is_open()){
-            throw std::runtime_error("Could not open api_key.txt");
-        }
-        std::getline(key,token);
+        token = pb::McModm::McModm::get_api_key();    
     }
 
     try {
@@ -113,11 +109,7 @@ std::vector<std::string> pb::McModm::McModm::list_comp_loaders(std::string& vers
     std::string url = (cf_mod?"https://api.curseforge.com/v1/mods/"+project_id+"/files":"https://api.modrinth.com/v2/project/" + project_id + "/version");
     std::string aboutVersionData,token;
     if(cf_mod){
-        std::ifstream key(pb::McModm::McModm::getConfigDir()+"/api_key.txt");
-        if(!key.is_open()){
-            throw std::runtime_error("Could not open api_key.txt");
-        }
-        std::getline(key,token);
+        token = pb::McModm::McModm::get_api_key();
     }
     try {
         if(!cf_mod)

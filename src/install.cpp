@@ -113,11 +113,7 @@ void pb::McModm::McModm::install_mod(const std::string& pn, const json& req, con
 
     std::string token;
     if(cf_mod){
-        std::ifstream key(pb::McModm::McModm::getConfigDir()+"/api_key.txt");
-        if(!key.is_open()){
-            throw std::runtime_error("Could not open api_key.txt");
-        }
-        std::getline(key,token);
+        token=get_api_key();        
     }
     try {
         if(cf_mod){
@@ -363,11 +359,7 @@ std::vector<Dependency> pb::McModm::McModm::get_deps(const std::string&project_i
 
     std::string token;
     if(cf_mod){
-        std::ifstream key(getConfigDir()+"/api_key.txt");
-        if(!key.is_open()){
-            throw std::runtime_error("Could not open api_key.txt");
-        }
-        std::getline(key,token);
+        token = get_api_key();
     }
     try {
         if(cf_mod){

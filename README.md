@@ -267,7 +267,8 @@ Then, you can do `easy_install` like this, follow instructions that you get by t
 mcmodm easy_install
 ```
 ## CurseForge API
-If you are planning to use CurseForge, you will need a CurseForge API key. Some CurseForge features, including search and `easy_install`, require it.
+If you are planning to use CurseForge, you will need a CurseForge API key. Some CurseForge features, including search and `easy_install`, require it.<br>
+The key is now supplied w/ project (v3.1+), but you can get one yourself one, a personal api key:
 ### How to obtain it:
     1. Make an account on CurseForge for studios.
     2. Get yourself a key.

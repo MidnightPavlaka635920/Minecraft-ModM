@@ -41,12 +41,7 @@ std::vector<search_result> pb::McModm::McModm::search_mods_cf(std::string& query
     /*const char* home= std::getenv("HOME");
     std::string key_path = std::string(home)+"/.config/mcmodm/";
     */
-    std::ifstream key(pb::McModm::McModm::getConfigDir()+"/api_key.txt");
-    if(!key.is_open()){
-        throw std::runtime_error("Could not open api_key.txt");
-    }
-    std::string token;
-    std::getline(key,token);
+    std::string token = pb::McModm::McModm::get_api_key();
     std::string url = "https://api.curseforge.com/v1/mods/search?gameId=432&searchFilter=" + pb::curl_utils::url_encode(query) + "&sortOrder=desc&pageSize=10&index=0";
     std::string res = pb::curl_utils::curl_to_string_with_http_header(url,{"Accept: application/json","x-api-key: " + token},false);
     json sr = json::parse(res);

@@ -73,12 +73,7 @@ bool pb::McModm::McModm::can_be_upgraded(const std::string& project_id, const st
     std::string verDataString,projectDataRaw;
     std::string token;
     if(cf_mod){
-    std::ifstream key(pb::McModm::McModm::getConfigDir()+"api_key.txt");
-    if(!key.is_open()){
-        throw std::runtime_error("Could not open api_key.txt");
-    }
-    std::getline(key,token);
-
+        token = pb::McModm::McModm::get_api_key(); 
     }
     try {
         if (cf_mod) {
