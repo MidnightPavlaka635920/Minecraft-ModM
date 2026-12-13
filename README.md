@@ -35,16 +35,13 @@ Then, you have to install the program. Installation is different for both Window
 5. Double-click `mcmodm.exe` in File Explorer, or run `mcmodm.exe` in Command Prompt with no arguments. This starts the interactive `mcmodm` shell inside a Command Prompt window (the prompt changes to `mcmodm>`). You can instead run `.\mcmodm.exe <options>` to execute a command directly.
 6. You should download CA certificate from <a href='https://curl.se/docs/caextract.html'>here</a> and copy it into the same folder as `mcmodm.exe` if it doesn't work, but now it is included in `.zip`.<br>**Note** that you will have to rename file to `cacert.pem`.
 
-### Linux (Debian)
-
-1. Download `.deb` file
-2. Run:
-
-```bash
-sudo dpkg-deb -i mcmodm.deb
-```
-
-3. Simply run `mcmodm <option>`
+### Linux (Debian/other)
+This does not involve any action beforehand.
+1. Copy the contents of `build-linux.sh` into a file on disk called e.g. `build-linux.sh`.
+2. Make that file executable by running `chmod +x build-linux.sh`.
+3. Run that fule with `./build-linux`.
+4. Follow installer guides.
+5. Instalation complete, a new folder `Minecraft-ModM` appears. You can use that to update.
 
 ### Arch Linux
 
