@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-REL=3.0
+REL=3.1.1
 echo "Updating..."
 git pull origin main
 git switch --detach "v${REL}"

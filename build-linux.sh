@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 set -e
-RELEASE=3.1
+RELEASE=3.1.1
 if [[ ! -f /etc/os-release ]]; then
     echo "Cannot identify this Linux distribution."
     exit 1

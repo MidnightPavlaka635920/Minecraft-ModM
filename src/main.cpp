@@ -115,7 +115,7 @@ void help(){
     << "    mcmodm info cf:1234567\n"
     << "  Set or remove your CurseForge API key with 'mcmodm apikey set' or 'mcmodm apikey remove'.\n"
     << "Also, in most commands, you can specify path with -p <path> or -i <instance_name>\n"
-    << "Version 3.0\n";
+    << "Version 3.1.1\n";
 }
 int runMcmodm(const std::vector<std::string>& arguments) {
     //if (arguments.size() < 2) {
