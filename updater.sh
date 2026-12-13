@@ -1,6 +1,9 @@
 #!/bin/bash
 set -e
-REL=3.1.1
+if ! REL=$(curl -fsSL https://raw.githubusercontent.com/MidnightPavlaka635920/Minecraft-ModM/refs/heads/main/ver.txt);then
+    echo "Version get failed"
+    exit 3
+fi
 echo "Updating..."
 git pull origin main
 git switch --detach "v${REL}"
